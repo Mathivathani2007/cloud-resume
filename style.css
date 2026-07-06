@@ -1,0 +1,209 @@
+:root {
+  --bg-color: #112a20;       /* Rich, deep forest teal background (not pure black) */
+  --text-color: #0b1c15;     /* Dark moss green for ultimate readability inside light cards */
+  --primary-color: #166534;  /* Forest green accent color */
+  --secondary-color: #15803d;/* Clear green for secondary subtitles */
+  --card-bg: #d1fae5;        /* BRIGHT PASTEL MINT CARD - distinctly lighter than the dark bg */
+  --card-border: rgba(22, 101, 52, 0.2); /* Soft green card border outline */
+  --accent-gradient: linear-gradient(135deg, #a7f3d0 0%, #6ee7b7 100%); /* Glowing light pastel mint name */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: #f0fdf4;            /* Light text color for elements sitting directly on the dark background */
+    line-height: 1.6;
+    background: #112a20;       /* Solid deep teal canvas so the bright cards pop out sharply */
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* Premium Contrast Card Layout */
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    color: var(--text-color);  /* Forces all standard paragraph text inside cards to be dark and readable */
+    /* Deep shadow to cleanly lift the bright mint card off the dark green background */
+    box-shadow: 0 15px 35px -10px rgba(4, 12, 9, 0.5);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(22, 101, 52, 0.4);
+    box-shadow: 0 25px 45px -15px rgba(4, 12, 9, 0.7);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 4rem;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+/* Light Glowing Mint Name on Dark Background */
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.03em;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle under name */
+header h2 {
+    font-size: 1.4rem;
+    color: #a7f3d0;            /* Light mint for readability on the dark background */
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.contact-info {
+    color: #6ee7b7;            /* Bright mint contact details */
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* Section Headings inside Cards */
+h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #064e3b;            /* Ultra-dark forest green for crisp card headers */
+    margin-bottom: 1.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2.5px solid var(--primary-color);
+    display: inline-block;
+}
+
+ul {
+    list-style-position: inside;
+    margin-left: 0.5rem;
+}
+
+ul li {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);  /* High contrast text for list items */
+}
+
+/* Experience Layout */
+.job {
+    margin-bottom: 1.75rem;
+}
+
+.job h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    color: #064e3b;            /* Sharp title text */
+}
+
+.dates {
+    font-size: 0.875rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+/* High Contrast Skill Tags */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.skill-tag {
+    background: #bbf7d0;       /* Lighter green pill background */
+    border: 1px solid #86efac;
+    color: #064e3b;            /* Dark green text inside the skill tag */
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.skill-tag:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;            /* Flips to crisp white text on hover hover */
+    transform: scale(1.03);
+}
+
+/* Footer & Visitor Counter Layout */
+footer {
+    text-align: center;
+    margin-top: 5rem;
+    padding-bottom: 4rem;
+}
+
+.visitor-counter {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    background: var(--card-bg); /* Bright mint counter card */
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-color);   /* Sharp dark green label text */
+    box-shadow: 0 10px 25px rgba(4, 12, 9, 0.4);
+}
+
+.visitor-counter span {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #2737e4;            /* Distinct deep red/crimson count number for clear visual emphasis */
+    margin-left: 0.6rem;
+}
+
+footer p {
+    color: #029f53;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    .container {
+        padding: 1.5rem 1rem;
+    }
+    .glass-card {
+        padding: 1.75rem;
+    }
+}
